@@ -1,42 +1,66 @@
+/* ── CSS Variable Bridge ── */
+/* Maps legacy variable names to theme token values for wizard components */
+/* Light mode (default) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #06b6d4;
+  --primary-hover: #0891b2;
+  --primary-light: rgba(6, 182, 212, 0.08);
+  --ai-purple: #a855f7;
+  --ai-purple-light: rgba(168, 85, 247, 0.06);
+  --border: rgba(0, 0, 0, 0.08);
+  --text-900: #0f172a;
+  --text-700: #334155;
+  --text-500: #475569;
+  --text-400: #64748b;
+  --bg: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-input: #ffffff;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --success: #16a34a;
+  --success-light: rgba(22, 163, 74, 0.08);
+  --danger: #dc2626;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark mode overrides */
+.dark {
+  --primary: #22d3ee;
+  --primary-hover: #06b6d4;
+  --primary-light: rgba(6, 182, 212, 0.15);
+  --ai-purple: #c084fc;
+  --ai-purple-light: rgba(168, 85, 247, 0.15);
+  --border: rgba(255, 255, 255, 0.12);
+  --text-900: #f1f5f9;
+  --text-700: #e2e8f0;
+  --text-500: #94a3b8;
+  --text-400: #64748b;
+  --bg: rgba(15, 23, 42, 0.6);
+  --bg-card: rgba(10, 15, 30, 0.6);
+  --bg-input: rgba(15, 23, 42, 0.8);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  --success: #4ade80;
+  --success-light: rgba(34, 197, 94, 0.15);
+  --danger: #f87171;
 }
 
-html,
+/* ── Base Styles ── */
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
